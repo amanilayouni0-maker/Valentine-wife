@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Escape 💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4d6d, #ffb3c1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .phone {
+      background: white;
+      width: 90%;
+      max-width: 380px;
+      padding: 30px 20px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .note {
+      font-size: 0.9em;
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 1.7em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1em;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 20px;
+      margin-top: 15px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .love, .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+    }
+
+    #question, #letter {
+      display: none;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 1.1em;
+    }
+
+    .bubble {
+      position: absolute;
+      font-size: 20px;
+      animation: floatBubble linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translateY(100%) scale(0.5); opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-20%) scale(1); opacity: 0; }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="phone">
+
+    <!-- SWEET NOTE -->
+    <div class="note">
+      I learned a little coding for you, Lauren 💕
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div id="lock">
+      <h1>🚨 Warning 🚨</h1>
+      <p>
+        You cannot say no.<br>
+        You are stuck with me for life 😌💍
+      </p>
+      <p>
+        Press <b>I LOVE YOU ❤️</b> to continue.
+      </p>
+      <button class="love" onclick="unlock()">I LOVE YOU ❤️</button>
+    </div>
+
+    <!-- QUESTION -->
+    <div id="question">
+      <h1>Final Question 💘</h1>
+      <p>Lauren, will you be my Valentine?</p>
+      <p>Or… if you’re brave, try to press NO first 😏</p>
+
+      <button class="yes" onclick="yes()">YES 😍</button>
+      <button class="no" onclick="no()">NO 🙄</button>
+
+      <p id="message"></p>
+    </div>
+
+    <!-- LOVE LETTER -->
+    <div id="letter">
+      <h1>💌 My Love</h1>
+      <p>
+        Lauren, from the moment I met you, my life changed in the best way.
+        You are my best friend, my safe place, my favorite person,
+        and the love of my life.
+      </p>
+      <p>
+        I don’t need perfect days — I just need you by my side.
+        Thank you for choosing me every day.
+      </p>
+      <p>
+        Forever yours,<br>
+        ❤️ Amani, your wife ❤️
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    let noCount = 0;
+
+    // CREATE HEART BUBBLES
+    function createBubble() {
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.innerText = '❤️';
+      bubble.style.fontSize = (Math.random() * 24 + 16) + 'px';
+      bubble.style.left = Math.random() * 90 + '%';
+      bubble.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.querySelector('.phone').appendChild(bubble);
+      setTimeout(() => bubble.remove(), 10000);
+    }
+    setInterval(createBubble, 400);
+
+    // VIBRATION
+    function vibrate(pattern) {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    }
+
+    // UNLOCK
+    function unlock() {
+      vibrate([200,100,200]);
+      document.getElementById('lock').style.display = 'none';
+      document.getElementById('question').style.display = 'block';
+    }
+
+    // YES
+    function yes() {
+      vibrate([300,100,300,100,500]);
+      document.getElementById('question').style.display = 'none';
+      document.getElementById('letter').style.display = 'block';
+    }
+
+    // NO BUTTON SHAKE
+    function no() {
+      vibrate([100,50,100,50,100]);
+      noCount++;
+      const replies = [
+        "LOL nice try 😂",
+        "That button doesn’t work",
+        "Absolutely not ❌",
+        "You already said I LOVE YOU 😏",
+        "Too late. We’re married 💍"
+      ];
+      document.getElementById('message').innerText =
+        replies[Math.min(noCount-1, replies.length-1)];
+      
+      // SHAKE the button
+      const btn = document.querySelector('.no');
+      btn.style.animation = 'shake 0.5s';
+      setTimeout(() => btn.style.animation = '', 500);
+    }
+
+  </script>
+
+</body>
+</html>
